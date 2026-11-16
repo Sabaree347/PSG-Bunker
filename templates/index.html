@@ -377,8 +377,8 @@
             </div>
 
             {% if error %}
-            <div class="error-message">
-                {{ error }}
+            <div class="error-message" role="alert" aria-live="polite">
+                {{ error | e }}
             </div>
             {% endif %}
 
@@ -417,9 +417,8 @@
             </footer>
         </div>
 
-        
-        // ====== APK DOWNLOAD URL ======
-        const APK_DOWNLOAD_URL = 'https://github.com/manusanjay545/PSG-Bunker/raw/main/static/PSGBunker.apk';
+        <script>
+        const APK_DOWNLOAD_URL = '{{ url_for("static", filename="PSGBunker.apk") }}';
 
         function downloadApp() {
             // Show downloading message
@@ -442,7 +441,7 @@
             document.body.appendChild(toast);
 
             // Open download in new tab
-            window.open(APK_DOWNLOAD_URL, '_blank');
+            window.location.href = APK_DOWNLOAD_URL;
 
             // Remove toast after 3 seconds
             setTimeout(function () {
